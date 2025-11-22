@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Планування Проєкту</title>
+    <style>
+
+/* ======================================= */
+        /* === АДАПТИВНІСТЬ (RESPONSIVE DESIGN) === */
+        /* ======================================= */
+        
+        @media screen and (max-width: 768px) {
+            
+            .container {
+                padding: 20px 10px; /* Зменшуємо внутрішні відступи контейнера */
+            }
+
+            .hero-section {
+                padding: 40px 10px; /* Зменшуємо вертикальні відступи заголовка */
+            }
+
+            .hero-section h1 {
+                font-size: 2em; /* Зменшуємо розмір головного заголовка */
+            }
+            
+            /* Навігаційне меню: посилання розташовані вертикально */
+            .nav-menu {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .nav-menu a {
+                padding: 8px 15px;
+                text-align: center;
+            }
+            
+            /* Адаптація карток (для сторінок Приклади/Оцінювання/Дидактичні) */
+            .project-details, 
+            .assessment-card,
+            .task-list li {
+                flex-direction: column; /* Змінюємо горизонтальне розташування на вертикальне */
+                align-items: flex-start; /* Вирівнюємо елементи по лівому краю */
+                gap: 15px; /* Додаємо простір між елементами */
+            }
+            
+            /* Відступи для кнопки, коли вона стає вертикальною */
+            .action-button {
+                width: 100%; /* Кнопка займає всю ширину картки */
+                text-align: center;
+                margin-top: 10px;
+            }
+
+            /* Адаптація блоку АВТОРІВ на Головній сторінці */
+            .authors-block {
+                flex-direction: column;
+                gap: 30px;
+            }
+            
+            /* Анотація: зменшуємо розмір шрифту */
+            .text-block p {
+                font-size: 1em;
+            }
+            
+            .text-block p:first-of-type::first-letter {
+                font-size: 2em; /* Зменшуємо розмір великої першої літери */
+            }
+        }
+
+        /* ОСНОВНІ КОЛЬОРИ ТА ШРИФТИ (ЗБЕРЕЖЕНІ) */
+        :root {
+            --color-accent: #637c4b; /* Оливковий акцент */
+            --color-dark-bg: #1e1e1e; /* Темний фон */
+            --color-light-bg: #2c2c2c; /* Фон для секцій */
+            --color-text: #f0f0f0; /* Світлий текст */
+            --color-separator: #4a4a4a; /* Тонкий роздільник */
+            --color-highlight: #a8bfa0; /* Дуже світлий відтінок акценту */
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: var(--color-dark-bg);
+            color: var(--color-text);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* ОСНОВНИЙ ЗАГОЛОВОК СЕКЦІЇ (Імітуємо Hero-секцію) */
+        .hero-section {
+            /* Ми не можемо відтворити фонове зображення з коду, тому фокусуємося на тексті */
+            background-color: var(--color-light-bg);
+            padding: 80px 20px;
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 5px solid var(--color-accent);
+        }
+
+        .hero-section h1 {
+            font-size: 3em;
+            color: var(--color-accent); /* Червоний колір із скріншота замінено на акцентний оливковий */
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        /* КНОПКА/ПОСИЛАННЯ */
+        .plan-button-section {
+            text-align: center;
+            padding: 60px 0;
+        }
+
+        .action-button {
+            display: inline-block;
+            padding: 15px 30px;
+            background-color: var(--color-accent);
+            color: var(--color-dark-bg);
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.2em;
+            letter-spacing: 1px;
+            transition: background-color 0.3s ease, transform 0.2s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .action-button:hover {
+            background-color: #799a5e; /* Світліший відтінок акценту при наведенні */
+            transform: translateY(-2px);
+        }
+
+        /* ЕЛЕМЕНТИ НАВІГАЦІЇ (Меню) */
+        .nav-menu {
+            display: flex;
+            justify-content: center;
+            background-color: var(--color-light-bg);
+            padding: 15px 0;
+            margin-bottom: 0; /* Прибрали відступ перед Hero-секцією */
+        }
+
+        .nav-menu a {
+            color: var(--color-text);
+            text-decoration: none;
+            padding: 10px 20px;
+            margin: 0 5px;
+            border-radius: 5px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            background-color: var(--color-accent);
+            color: var(--color-dark-bg);
+        }
+
+        .nav-menu .current-page {
+             background-color: var(--color-accent);
+             color: var(--color-dark-bg);
+             font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="nav-menu">
+        <a href="./index.html">Головна сторінка</a>
+        <a href="./indexq.html" class="current-page">Планування</a>
+        <a href="./indexw.html">Методичні матеріали</a>
+        <a href="./indexe.html">Дидактичні матеріали</a>
+        <a href="./indexr.html">Засоби оцінювання</a>
+        <a href="./indext.html">Анотація</a>
+        <a href="./indexy.html">Студентські приклади</a> </div>
+    </div>
+
+    <div class="hero-section">
+        <h1>Планування</h1>
+    </div>
+    
+    <div class="container">
+        <div class="plan-button-section">
+            <a href="https://docs.google.com/document/d/1g7aEY2Hbqspbw01znxADYy1zpYUJdQ22DIs5ReAmBlw/edit?tab=t.0" target="_blank" class="action-button">
+                ПЕРЕГЛЯНУТИ ПЛАН ПРОЄКТУ
+            </a>
+        </div>
+        
+        </div>
+
+</body>
+</html>

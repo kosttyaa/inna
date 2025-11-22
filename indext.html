@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Анотація Проєкту</title>
+    <style>
+
+/* ======================================= */
+        /* === АДАПТИВНІСТЬ (RESPONSIVE DESIGN) === */
+        /* ======================================= */
+        
+        @media screen and (max-width: 768px) {
+            
+            .container {
+                padding: 20px 10px; /* Зменшуємо внутрішні відступи контейнера */
+            }
+
+            .hero-section {
+                padding: 40px 10px; /* Зменшуємо вертикальні відступи заголовка */
+            }
+
+            .hero-section h1 {
+                font-size: 2em; /* Зменшуємо розмір головного заголовка */
+            }
+            
+            /* Навігаційне меню: посилання розташовані вертикально */
+            .nav-menu {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .nav-menu a {
+                padding: 8px 15px;
+                text-align: center;
+            }
+            
+            /* Адаптація карток (для сторінок Приклади/Оцінювання/Дидактичні) */
+            .project-details, 
+            .assessment-card,
+            .task-list li {
+                flex-direction: column; /* Змінюємо горизонтальне розташування на вертикальне */
+                align-items: flex-start; /* Вирівнюємо елементи по лівому краю */
+                gap: 15px; /* Додаємо простір між елементами */
+            }
+            
+            /* Відступи для кнопки, коли вона стає вертикальною */
+            .action-button {
+                width: 100%; /* Кнопка займає всю ширину картки */
+                text-align: center;
+                margin-top: 10px;
+            }
+
+            /* Адаптація блоку АВТОРІВ на Головній сторінці */
+            .authors-block {
+                flex-direction: column;
+                gap: 30px;
+            }
+            
+            /* Анотація: зменшуємо розмір шрифту */
+            .text-block p {
+                font-size: 1em;
+            }
+            
+            .text-block p:first-of-type::first-letter {
+                font-size: 2em; /* Зменшуємо розмір великої першої літери */
+            }
+        }
+
+        /* ОСНОВНІ КОЛЬОРИ ТА ШРИФТИ (ЗБЕРЕЖЕНІ) */
+        :root {
+            --color-accent: #637c4b; /* Оливковий акцент */
+            --color-dark-bg: #1e1e1e; /* Темний фон */
+            --color-light-bg: #2c2c2c; /* Фон для секцій */
+            --color-text: #f0f0f0; /* Світлий текст */
+            --color-separator: #4a4a4a; /* Тонкий роздільник */
+            --color-highlight: #a8bfa0; /* Дуже світлий відтінок акценту */
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: var(--color-dark-bg);
+            color: var(--color-text);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8; /* Збільшений інтерліньяж для кращої читабельності великих текстів */
+        }
+
+        .container {
+            max-width: 1000px; /* Трохи вужчий контейнер для тексту */
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* ОСНОВНИЙ ЗАГОЛОВОК СЕКЦІЇ */
+        .hero-section {
+            background-color: var(--color-light-bg);
+            padding: 80px 20px;
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 5px solid var(--color-accent);
+        }
+
+        .hero-section h1 {
+            font-size: 3em;
+            color: var(--color-accent);
+            margin: 0;
+            text-transform: uppercase;
+        }
+        
+        /* ТЕКСТОВА СЕКЦІЯ */
+        .text-block {
+            background-color: var(--color-light-bg);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .text-block p {
+            font-size: 1.15em;
+            margin-bottom: 25px;
+            text-align: justify;
+        }
+
+        .text-block p:first-of-type::first-letter {
+            color: var(--color-accent); /* Виділяємо першу літеру акцентом */
+            font-size: 2.5em;
+            font-weight: bold;
+            float: left;
+            line-height: 1;
+            padding-right: 10px;
+        }
+
+
+        /* ЕЛЕМЕНТИ НАВІГАЦІЇ (Меню) */
+        .nav-menu {
+            display: flex;
+            justify-content: center;
+            background-color: var(--color-light-bg);
+            padding: 15px 0;
+            margin-bottom: 0;
+        }
+
+        .nav-menu a {
+            color: var(--color-text);
+            text-decoration: none;
+            padding: 10px 20px;
+            margin: 0 5px;
+            border-radius: 5px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            background-color: var(--color-accent);
+            color: var(--color-dark-bg);
+        }
+
+        .nav-menu .current-page {
+             background-color: var(--color-accent);
+             color: var(--color-dark-bg);
+             font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="nav-menu">
+        <a href="./index.html">Головна сторінка</a>
+        <a href="./indexq.html">Планування</a>
+        <a href="./indexw.html">Методичні матеріали</a>
+        <a href="./indexe.html">Дидактичні матеріали</a>
+        <a href="./indexr.html">Засоби оцінювання</a>
+        <a href="./indext.html" class="current-page">Анотація</a>
+        <a href="./indexy.html">Студентські приклади</a>
+    </div>
+
+    <div class="hero-section">
+        <h1>Анотація</h1>
+    </div>
+
+    <div class="container">
+        
+        <div class="text-block">
+            <p>
+                Проблема домашнього насильства є актуальною та гострою для сучасного суспільства. Ця проблема має глибокі корені та проявляється в різних формах: фізичного, психологічного, сексуального та економічного насильства.
+            </p>
+            <p>
+                Жертвами домашнього насильства найчастіше стають жінки, діти та люди похилого віку.
+            </p>
+            <p style="margin-top: 50px; font-size: 0.9em; color: var(--color-highlight);">
+                * Цей проєкт поглиблено досліджує феномен домашнього насильства, розкриваючи його як багатогранну проблему, що затьмарює життя багатьох людей. Метою є не лише описати масштаби та форми насильства в сім'ї, а й проаналізувати його коріння, наслідки та шляхи подолання. (Це додатковий текст із Головної сторінки, доданий для більшої інформативності).
+            </p>
+        </div>
+        
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Методичні Матеріали</title>
+    <style>
+
+/* ======================================= */
+        /* === АДАПТИВНІСТЬ (RESPONSIVE DESIGN) === */
+        /* ======================================= */
+        
+        @media screen and (max-width: 768px) {
+            
+            .container {
+                padding: 20px 10px; /* Зменшуємо внутрішні відступи контейнера */
+            }
+
+            .hero-section {
+                padding: 40px 10px; /* Зменшуємо вертикальні відступи заголовка */
+            }
+
+            .hero-section h1 {
+                font-size: 2em; /* Зменшуємо розмір головного заголовка */
+            }
+            
+            /* Навігаційне меню: посилання розташовані вертикально */
+            .nav-menu {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .nav-menu a {
+                padding: 8px 15px;
+                text-align: center;
+            }
+            
+            /* Адаптація карток (для сторінок Приклади/Оцінювання/Дидактичні) */
+            .project-details, 
+            .assessment-card,
+            .task-list li {
+                flex-direction: column; /* Змінюємо горизонтальне розташування на вертикальне */
+                align-items: flex-start; /* Вирівнюємо елементи по лівому краю */
+                gap: 15px; /* Додаємо простір між елементами */
+            }
+            
+            /* Відступи для кнопки, коли вона стає вертикальною */
+            .action-button {
+                width: 100%; /* Кнопка займає всю ширину картки */
+                text-align: center;
+                margin-top: 10px;
+            }
+
+            /* Адаптація блоку АВТОРІВ на Головній сторінці */
+            .authors-block {
+                flex-direction: column;
+                gap: 30px;
+            }
+            
+            /* Анотація: зменшуємо розмір шрифту */
+            .text-block p {
+                font-size: 1em;
+            }
+            
+            .text-block p:first-of-type::first-letter {
+                font-size: 2em; /* Зменшуємо розмір великої першої літери */
+            }
+        }
+
+        /* ОСНОВНІ КОЛЬОРИ ТА ШРИФТИ (ЗБЕРЕЖЕНІ) */
+        :root {
+            --color-accent: #637c4b; /* Оливковий акцент */
+            --color-dark-bg: #1e1e1e; /* Темний фон */
+            --color-light-bg: #2c2c2c; /* Фон для секцій */
+            --color-text: #f0f0f0; /* Світлий текст */
+            --color-separator: #4a4a4a; /* Тонкий роздільник */
+            --color-highlight: #a8bfa0; /* Дуже світлий відтінок акценту */
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: var(--color-dark-bg);
+            color: var(--color-text);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* ОСНОВНИЙ ЗАГОЛОВОК СЕКЦІЇ */
+        .hero-section {
+            background-color: var(--color-light-bg);
+            padding: 80px 20px;
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 5px solid var(--color-accent);
+        }
+
+        .hero-section h1 {
+            font-size: 3em;
+            color: var(--color-accent);
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        /* ВНУТРІШНІ ЗАГОЛОВКИ СЕКЦІЙ */
+        .content-section h2 {
+            font-size: 2em;
+            color: var(--color-accent);
+            border-bottom: 2px solid var(--color-separator);
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+            margin-top: 50px;
+        }
+
+        /* КАРТКА/БЛОК З ПОСИЛАННЯМ */
+        .link-card {
+            background-color: var(--color-light-bg);
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 4px solid var(--color-highlight);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .link-card p {
+            margin: 0;
+            font-size: 1.1em;
+        }
+
+        /* КНОПКА/ПОСИЛАННЯ (Стиль action-button) */
+        .action-button {
+            display: inline-block;
+            padding: 8px 15px;
+            background-color: var(--color-accent);
+            color: var(--color-dark-bg);
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+            white-space: nowrap; /* Щоб кнопка не переносилася */
+        }
+
+        .action-button:hover {
+            background-color: #799a5e; 
+        }
+
+        /* ЕЛЕМЕНТИ НАВІГАЦІЇ (Меню) */
+        .nav-menu {
+            display: flex;
+            justify-content: center;
+            background-color: var(--color-light-bg);
+            padding: 15px 0;
+            margin-bottom: 0;
+        }
+
+        .nav-menu a {
+            color: var(--color-text);
+            text-decoration: none;
+            padding: 10px 20px;
+            margin: 0 5px;
+            border-radius: 5px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            background-color: var(--color-accent);
+            color: var(--color-dark-bg);
+        }
+
+        .nav-menu .current-page {
+             background-color: var(--color-accent);
+             color: var(--color-dark-bg);
+             font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="nav-menu">
+        <a href="./index.html">Головна сторінка</a>
+        <a href="./indexq.html">Планування</a>
+        <a href="./indexw.html" class="current-page">Методичні матеріали</a>
+        <a href="./indexe.html">Дидактичні матеріали</a>
+        <a href="./indexr.html">Засоби оцінювання</a>
+        <a href="./indext.html">Анотація</a>
+        <a href="./indexy.html">Студентські приклади</a>
+    </div>
+
+    <div class="hero-section">
+        <h1>Методичні Матеріали</h1>
+    </div>
+
+    <div class="container content-section">
+        
+        <h2>Основні Ресурси та Інструменти</h2>
+
+        <div class="link-card">
+            <p><strong>Буклет</strong> (Canva)</p>
+            <a href="https://www.canva.com/design/DAGRIF_ItkQ/h5YPxtEdSw90bi9tJ59_Hg/edit?utm_content=DAGRIF_ItkQ&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" target="_blank" class="action-button">Переглянути</a>
+        </div>
+        
+        <div class="link-card">
+            <p><strong>Хмара тегів</strong></p>
+            <a href="https://wordart.com/0jwyeix55je6/untitled-3" target="_blank" class="action-button">Перейти</a>
+        </div>
+
+        <div class="link-card">
+            <p><strong>Інтелектуальна карта</strong> (Mindomo)</p>
+            <a href="https://www.mindomo.com/mindmap/mind-map-f54b378ca9ae486fb3dadf8e10a70883" target="_blank" class="action-button">Переглянути</a>
+        </div>
+
+        <div class="link-card">
+            <p><strong>Padlet дошка</strong></p>
+            <a href="https://padlet.com/viktoriabilotkac/padlet-auzc4sfl96rsttd1" target="_blank" class="action-button">Переглянути</a>
+        </div>
+
+        <div class="link-card">
+            <p><strong>Реєстраційна форма</strong> (Google Forms)</p>
+            <a href="https://forms.gle/Kj3BRCbfEA3JQGZj9" target="_blank" class="action-button">Перейти</a>
+        </div>
+
+        <div class="link-card">
+            <p><strong>Вихідна форма</strong> (Google Forms)</p>
+            <a href="https://forms.gle/9Bx1TvpAENvG4Tb9A" target="_blank" class="action-button">Перейти</a>
+        </div>
+        
+        <h2>Інтерактивні Плакати</h2>
+
+        <div class="link-card">
+            <p><strong>Плакат для "Будівники Надії":</strong> "Які психологічні наслідки домашнього насильства?"</p>
+            <a href="https://view.genially.com/66f648a98897e29f2b8edf19/interactive-content-psychological-consequences-of-domestic-violence-for-victims" target="_blank" class="action-button">Переглянути</a>
+        </div>
+
+        <div class="link-card">
+            <p><strong>Плакат для "Коло Підтримки":</strong> "Як соціальні стереотипи сприяють або запобігають домашньому насильству?"</p>
+            <a href="https://view.genially.com/66f45443ce699c3c6f70838c/interactive-content-how-social-stereotypes-and-cultural-norms-promote-or-prevent-domestica" target="_blank" class="action-button">Переглянути</a>
+        </div>
+
+        <div class="link-card">
+            <p><strong>Плакат для "Голоси Змін":</strong> "Які ресурси та підтримка доступні жертвам домашнього насильства?"</p>
+            <a href="https://view.genially.com/66f42511c55ef11c061d0fef/interactive-content-blackboard-list" target="_blank" class="action-button">Переглянути</a>
+        </div>
+        
+    </div>
+
+</body>
+</html>

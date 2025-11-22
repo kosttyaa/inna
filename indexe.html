@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дидактичні Матеріали</title>
+    <style>
+
+/* ======================================= */
+        /* === АДАПТИВНІСТЬ (RESPONSIVE DESIGN) === */
+        /* ======================================= */
+        
+        @media screen and (max-width: 768px) {
+            
+            .container {
+                padding: 20px 10px; /* Зменшуємо внутрішні відступи контейнера */
+            }
+
+            .hero-section {
+                padding: 40px 10px; /* Зменшуємо вертикальні відступи заголовка */
+            }
+
+            .hero-section h1 {
+                font-size: 2em; /* Зменшуємо розмір головного заголовка */
+            }
+            
+            /* Навігаційне меню: посилання розташовані вертикально */
+            .nav-menu {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .nav-menu a {
+                padding: 8px 15px;
+                text-align: center;
+            }
+            
+            /* Адаптація карток (для сторінок Приклади/Оцінювання/Дидактичні) */
+            .project-details, 
+            .assessment-card,
+            .task-list li {
+                flex-direction: column; /* Змінюємо горизонтальне розташування на вертикальне */
+                align-items: flex-start; /* Вирівнюємо елементи по лівому краю */
+                gap: 15px; /* Додаємо простір між елементами */
+            }
+            
+            /* Відступи для кнопки, коли вона стає вертикальною */
+            .action-button {
+                width: 100%; /* Кнопка займає всю ширину картки */
+                text-align: center;
+                margin-top: 10px;
+            }
+
+            /* Адаптація блоку АВТОРІВ на Головній сторінці */
+            .authors-block {
+                flex-direction: column;
+                gap: 30px;
+            }
+            
+            /* Анотація: зменшуємо розмір шрифту */
+            .text-block p {
+                font-size: 1em;
+            }
+            
+            .text-block p:first-of-type::first-letter {
+                font-size: 2em; /* Зменшуємо розмір великої першої літери */
+            }
+        }
+
+        /* ОСНОВНІ КОЛЬОРИ ТА ШРИФТИ (ЗБЕРЕЖЕНІ) */
+        :root {
+            --color-accent: #637c4b; /* Оливковий акцент */
+            --color-dark-bg: #1e1e1e; /* Темний фон */
+            --color-light-bg: #2c2c2c; /* Фон для секцій */
+            --color-text: #f0f0f0; /* Світлий текст */
+            --color-separator: #4a4a4a; /* Тонкий роздільник */
+            --color-highlight: #a8bfa0; /* Дуже світлий відтінок акценту */
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: var(--color-dark-bg);
+            color: var(--color-text);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* ОСНОВНИЙ ЗАГОЛОВОК СЕКЦІЇ */
+        .hero-section {
+            background-color: var(--color-light-bg);
+            padding: 80px 20px;
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 5px solid var(--color-accent);
+        }
+
+        .hero-section h1 {
+            font-size: 3em;
+            color: var(--color-accent);
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        /* БЛОК ДЛЯ КОЖНОЇ ГРУПИ */
+        .group-block {
+            background-color: var(--color-light-bg);
+            padding: 30px;
+            margin-bottom: 40px;
+            border-radius: 8px;
+            border-left: 5px solid var(--color-accent);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .group-block h2 {
+            font-size: 1.8em;
+            color: var(--color-highlight);
+            border-bottom: 1px solid var(--color-separator);
+            padding-bottom: 10px;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+        
+        .task-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .task-list li {
+            padding: 10px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px dashed var(--color-separator);
+        }
+
+        .task-list li:last-child {
+            border-bottom: none;
+        }
+
+        /* КНОПКА/ПОСИЛАННЯ */
+        .action-button {
+            display: inline-block;
+            padding: 8px 15px;
+            background-color: var(--color-accent);
+            color: var(--color-dark-bg);
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .action-button:hover {
+            background-color: #799a5e; 
+        }
+
+        /* ЕЛЕМЕНТИ НАВІГАЦІЇ (Меню) */
+        .nav-menu {
+            display: flex;
+            justify-content: center;
+            background-color: var(--color-light-bg);
+            padding: 15px 0;
+            margin-bottom: 0;
+        }
+
+        .nav-menu a {
+            color: var(--color-text);
+            text-decoration: none;
+            padding: 10px 20px;
+            margin: 0 5px;
+            border-radius: 5px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            background-color: var(--color-accent);
+            color: var(--color-dark-bg);
+        }
+
+        .nav-menu .current-page {
+             background-color: var(--color-accent);
+             color: var(--color-dark-bg);
+             font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="nav-menu">
+        <a href="./index.html">Головна сторінка</a>
+        <a href="./indexq.html">Планування</a>
+        <a href="./indexw.html">Методичні матеріали</a>
+        <a href="./indexe.html" class="current-page">Дидактичні матеріали</a>
+        <a href="./indexr.html">Засоби оцінювання</a>
+        <a href="./indext.html">Анотація</a>
+        <a href="./indexy.html">Студентські приклади</a>
+    </div>
+
+    <div class="hero-section">
+        <h1>Дидактичні Матеріали</h1>
+    </div>
+
+    <div class="container">
+        
+        <div class="group-block">
+            <h2>Дидактичні матеріали до групи 1 "Будівники Надії"</h2>
+            <ul class="task-list">
+                <li>
+                    <span>Завдання 1. Кейс для учасників проєкту</span>
+                    <a href="https://docs.google.com/document/d/1KgWuSaHrelr3ffzG-tJFC0_pcr3WxR0G/edit?usp=sharing&ouid=116649393147827126387&rtpof=true&sd=true" target="_blank" class="action-button">Перейти</a>
+                </li>
+                <li>
+                    <span>Завдання 2. Опитування</span>
+                    <a href="https://docs.google.com/spreadsheets/d/1TGn0IyC_-2Kai-ac3BCAW9MwrjhLlGUW9PUuzb7nJpI/edit?usp=sharing" target="_blank" class="action-button">Перейти</a>
+                </li>
+                <li>
+                    <span>Завдання 3. Завдання на відповідність (LearningApps)</span>
+                    <a href="https://learningapps.org/watch?v=pusyre46c24" target="_blank" class="action-button">Перейти</a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="group-block">
+            <h2>Дидактичні матеріали до групи 2 "Коло Підтримки"</h2>
+            <ul class="task-list">
+                <li>
+                    <span>Завдання 1. Кейс для учасників проєкту</span>
+                    <a href="https://docs.google.com/document/d/1rPTTc6bM70Lx6g1rBNTf8mmyO9V_vteT/edit?usp=sharing&ouid=116649393147827126387&rtpof=true&sd=true" target="_blank" class="action-button">Перейти</a>
+                </li>
+                <li>
+                    <span>Завдання 2. Опитування</span>
+                    <a href="https://docs.google.com/spreadsheets/d/115Rp6NjbwJMdIErxAm7MYMktDeaPfN-vviojG9OPIQM/edit?usp=sharing" target="_blank" class="action-button">Перейти</a>
+                </li>
+                <li>
+                    <span>Завдання 3. Завдання на відповідність (LearningApps)</span>
+                    <a href="https://learningapps.org/watch?v=pvhgh016224" target="_blank" class="action-button">Перейти</a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="group-block">
+            <h2>Дидактичні матеріали до групи 3 "Голоси Змін"</h2>
+            <ul class="task-list">
+                <li>
+                    <span>Завдання 1. Кейс для учасників проєкту</span>
+                    <a href="https://docs.google.com/document/d/1cH_4gfIU21TbdvOeDuSbzJ0fRhB_b5Og/edit?usp=sharing&ouid=116649393147827126387&rtpof=true&sd=true" target="_blank" class="action-button">Перейти</a>
+                </li>
+                <li>
+                    <span>Завдання 2. Опитування</span>
+                    <a href="https://docs.google.com/spreadsheets/d/1l3SISDKFlXjLqX-kMJDvrLHxhxhOMBmxubgzgXH8O3w/edit?usp=sharing" target="_blank" class="action-button">Перейти</a>
+                </li>
+                <li>
+                    <span>Завдання 3. Завдання на відповідність (LearningApps)</span>
+                    <a href="https://learningapps.org/watch?v=pfveh8s7t24" target="_blank" class="action-button">Перейти</a>
+                </li>
+            </ul>
+        </div>
+        
+    </div>
+
+</body>
+</html>
